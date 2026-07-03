@@ -1,0 +1,284 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const products = [
+  {
+    id: 'alien',
+    name: 'Alien',
+    desc: 'Diseño industrial disruptivo. Estructura de hierro y tapa de madera. Robustez, estilo y personalidad.',
+    price: '$330.000',
+    measures: '140 x 60 x 75 cm',
+    wood: 'Enchapada paraíso 20mm',
+    iron: 'Hierro 60x20',
+  },
+  {
+    id: 'zeta',
+    name: 'Zeta',
+    desc: 'Moderno y diferente, mantiene la simpleza del diseño. Estructura robusta de perfil cuadrado.',
+    price: '$320.000',
+    measures: '140 x 60 x 75 cm',
+    wood: 'Enchapada paraíso 20mm',
+    iron: 'Hierro 50x50',
+  },
+  {
+    id: 'atlas',
+    name: 'Atlas',
+    desc: 'Robusto con patas en X que aportan carácter y gran estabilidad. Una pieza con presencia.',
+    price: 'CONSULTAR',
+    measures: '160 x 70 x 75 cm',
+    wood: 'Enchapada paraíso regrueso 40mm',
+    iron: 'Hierro 70x70',
+  },
+  {
+    id: 'aspen',
+    name: 'Aspen',
+    desc: 'Diseño limpio y minimalista. Equilibrio perfecto entre estética y funcionalidad.',
+    price: '$325.000',
+    measures: '140 x 60 x 75 cm',
+    wood: 'Enchapada paraíso 20mm',
+    iron: 'Hierro 60x20',
+  },
+  {
+    id: 'ozono',
+    name: 'Ozono',
+    desc: 'Moderno y funcional. Combina calidez de la madera con estructura metálica sólida.',
+    price: '$415.000',
+    measures: '130 x 60 x 75 cm',
+    wood: 'Enchapada paraíso regrueso 40mm',
+    iron: 'Hierro 60x20',
+  },
+  {
+    id: 'clasico',
+    name: 'Clásico',
+    desc: 'Funcional y atemporal. Simpleza, resistencia y comodidad para cualquier ambiente.',
+    price: '$295.000',
+    measures: '135 x 60 x 75 cm',
+    wood: 'Enchapada paraíso 20mm',
+    iron: 'Hierro 35x35',
+  },
+  {
+    id: 'estudiante',
+    name: 'Estudiante',
+    desc: 'Con estantes laterales. Ideal para mantener libros y materiales siempre a mano.',
+    price: '$365.000',
+    measures: '130 x 60 x 75 cm',
+    wood: 'Enchapada paraíso 20mm',
+    iron: 'Hierro 25x25',
+  },
+  {
+    id: 'vista',
+    name: 'Vista',
+    desc: 'Patas de forma triangular que aportan un toque distintivo. Equilibrio entre lo tradicional y lo actual.',
+    price: '$340.000',
+    measures: '130 x 70 x 75 cm',
+    wood: 'Enchapada paraíso regrueso 40mm',
+    iron: 'Hierro 50x20',
+  },
+  {
+    id: 'mana',
+    name: 'Maná',
+    desc: 'Detalle distintivo en patas levemente abiertas. Personalidad y estilo en cada línea.',
+    price: '$310.000',
+    measures: '130 x 60 x 75 cm',
+    wood: 'Enchapada paraíso regrueso 40mm',
+    iron: 'Hierro 60x20',
+  },
+];
+---
+
+<Layout title="Gione Mobiliario | Muebles Estilo Industrial" description="Fabricamos muebles estilo industrial en Tandil. Escritorios a medida con diseño único, producción propia.">
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-lg border-b border-gray-900">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="/" class="font-display text-2xl tracking-[0.15em] text-white/90 uppercase hover:text-white transition-colors duration-300">Gione</a>
+      <div class="hidden md:flex items-center gap-10 text-sm">
+        <a href="#modelos" class="nav-link">Modelos</a>
+        <a href="#nosotros" class="nav-link">Nosotros</a>
+        <a href="#contacto" class="nav-link">Contacto</a>
+      </div>
+      <a href="https://wa.me/542494000000" target="_blank" class="btn-primary">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </nav>
+
+  <section class="relative bg-primary overflow-hidden">
+    <div class="absolute inset-0 grid-bg pointer-events-none"></div>
+    <div class="absolute inset-0 noise-bg pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full">
+      <div class="flex flex-col justify-center min-h-screen py-20">
+        <div class="max-w-3xl animate-in animate-in-d1">
+          <div class="w-20 h-[3px] bg-white/10 mb-10"></div>
+          <p class="font-mono text-gray-600 text-xs tracking-[0.3em] uppercase mb-6">Fabricación propia en Tandil</p>
+          <h1 class="text-7xl md:text-8xl lg:text-9xl font-display tracking-[-0.03em] text-white leading-[0.85] mb-8">
+            <span class="block">Muebles</span>
+            <span class="block text-gray-400 font-light tracking-[0.05em]">Industriales</span>
+          </h1>
+          <p class="text-base md:text-lg text-gray-500 font-light leading-relaxed mb-10 max-w-md">
+            Diseño, calidad y producción propia. Escritorios con alma industrial, hechos a medida para vos en Tandil, Buenos Aires.
+          </p>
+          <div class="flex flex-wrap gap-4 mb-16">
+            <a href="https://wa.me/542494000000" target="_blank" class="btn-lg">Consultar precio</a>
+            <a href="#modelos" class="btn-outline">Ver modelos</a>
+          </div>
+          <div class="flex items-center gap-6 text-[11px] text-gray-700 uppercase tracking-[0.15em]">
+            <span>+300 vendidos</span>
+            <span class="w-px h-3 bg-gray-800"></span>
+            <span>+30K seguidores</span>
+            <span class="w-px h-3 bg-gray-800"></span>
+            <span>Envíos a todo el país</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-black to-transparent pointer-events-none"></div>
+  </section>
+
+  <section id="modelos" class="relative py-32 md:py-44 bg-primary">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="mb-20 reveal">
+        <p class="section-label mb-4">Catálogo 2026</p>
+        <h2 class="section-title">Nueve modelos<br/>para <span class="text-gradient">elegir</span></h2>
+      </div>
+      <div class="divide-y divide-gray-900">
+        {products.map((p, i) => (
+          <div class={`product-card group reveal reveal-d${(i % 3) + 1}`}>
+            <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 md:gap-12">
+              <div class="flex-1">
+                <div class="flex items-center gap-4 mb-3">
+                  <span class="font-mono text-[10px] text-gray-700 tracking-[0.2em]">{(i + 1).toString().padStart(2, '0')}</span>
+                  <span class="w-8 h-[1px] bg-gray-800"></span>
+                </div>
+                <h3 class="text-3xl md:text-4xl font-display text-white uppercase tracking-wide group-hover:text-gray-300 transition-colors duration-300">{p.name}</h3>
+              </div>
+              <div class="flex-1 max-w-md">
+                <p class="text-sm text-gray-500 leading-relaxed mb-4">{p.desc}</p>
+                <div class="flex flex-wrap gap-x-6 gap-y-1.5 text-xs">
+                  <span class="text-gray-600"><span class="text-gray-500 font-medium">Medidas:</span> {p.measures}</span>
+                  <span class="text-gray-600"><span class="text-gray-500 font-medium">Tapa:</span> {p.wood}</span>
+                  <span class="text-gray-600"><span class="text-gray-500 font-medium">Estructura:</span> {p.iron}</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="text-lg font-display text-white tracking-wide">{p.price}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="mt-16 pt-8 border-t border-gray-900 text-center">
+        <a href="https://wa.me/542494000000" target="_blank" class="btn-lg">Consultar todos los precios</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-24 md:py-32 bg-primary border-t border-zinc">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-12">
+        <div class="text-center reveal reveal-d1">
+          <p class="stat-number">+300</p>
+          <p class="text-xs text-gray-700 uppercase tracking-[0.2em] mt-2">Escritorios vendidos</p>
+        </div>
+        <div class="text-center reveal reveal-d2">
+          <p class="stat-number">+30K</p>
+          <p class="text-xs text-gray-700 uppercase tracking-[0.2em] mt-2">Seguidores en IG</p>
+        </div>
+        <div class="text-center reveal reveal-d3">
+          <p class="stat-number">Tandil</p>
+          <p class="text-xs text-gray-700 uppercase tracking-[0.2em] mt-2">Bs. As. Argentina</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="nosotros" class="relative py-32 md:py-44 bg-primary">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-2 gap-16 items-center">
+        <div class="reveal reveal-d1">
+          <p class="section-label mb-4">Nosotros</p>
+          <h2 class="section-title mb-8">Metal y madera,<br/>hechos <span class="text-gradient">a mano</span></h2>
+          <div class="space-y-4 text-sm text-gray-600 leading-relaxed max-w-md">
+            <p>En <strong class="text-white">Gione Mobiliario</strong> cada pieza combina la resistencia del metal con la calidez de la madera. Lacas y esmaltes poliuretánicos satinados, maderas enchapadas en paraíso, estructuras de hierro diseñadas para durar.</p>
+            <p>Producción propia en <strong class="text-white">Tandil, Buenos Aires</strong>. Artesanal, preciso, único.</p>
+            <p>También fabricamos escritorios en L 100% a medida, cajoneras individuales y bibliotecas estilo industrial.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 reveal reveal-d3">
+          <div class="aspect-[3/4] bg-[#0a0a0a] border border-gray-900 flex items-center justify-center">
+            <span class="text-7xl font-display text-gray-800">G</span>
+          </div>
+          <div class="aspect-[3/4] bg-[#0a0a0a] border border-gray-900 flex items-center justify-center mt-12">
+            <span class="text-7xl font-display text-gray-800">M</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative py-32 md:py-44 bg-primary border-t border-zinc">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-3 gap-12">
+        <div class="reveal reveal-d1">
+          <span class="font-mono text-[10px] text-gray-700 tracking-[0.2em]">01</span>
+          <h4 class="text-lg font-medium text-white mt-4 mb-2 uppercase tracking-wide">Materiales Premium</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">Hierro reforzado, maderas seleccionadas enchapadas en paraíso, pintura epoxi de alta resistencia.</p>
+        </div>
+        <div class="reveal reveal-d2">
+          <span class="font-mono text-[10px] text-gray-700 tracking-[0.2em]">02</span>
+          <h4 class="text-lg font-medium text-white mt-4 mb-2 uppercase tracking-wide">Diseño Industrial</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">Estética robusta y funcional. Líneas limpias, acabados impecables con lacas satinadas.</p>
+        </div>
+        <div class="reveal reveal-d3">
+          <span class="font-mono text-[10px] text-gray-700 tracking-[0.2em]">03</span>
+          <h4 class="text-lg font-medium text-white mt-4 mb-2 uppercase tracking-wide">A Medida</h4>
+          <p class="text-sm text-gray-600 leading-relaxed">Cada proyecto se adapta a tu espacio, tus necesidades y tu estilo. 100% personalizable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto" class="relative py-32 md:py-44 bg-primary">
+    <div class="max-w-3xl mx-auto px-6 text-center reveal">
+      <p class="section-label mb-4">Contacto</p>
+      <h2 class="section-title mb-6">Trabajemos <span class="text-gradient">juntos</span></h2>
+      <p class="text-sm text-gray-600 leading-relaxed mb-12 max-w-sm mx-auto">
+        Escribinos por WhatsApp y te asesoramos sin compromiso. Seguinos en Instagram para ver nuestros últimos trabajos.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="https://wa.me/542494000000" target="_blank" class="btn-lg">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+        <a href="https://www.instagram.com/gione.mobiliario/" target="_blank" class="btn-outline">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke-width="1.5"/><circle cx="12" cy="12" r="5" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5" fill="currentColor"/></svg>
+          Instagram
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-gray-900 py-16 bg-primary">
+    <div class="max-w-7xl mx-auto px-6 reveal">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <a href="/" class="font-display text-2xl tracking-[0.15em] text-white/80 uppercase hover:text-white transition-colors">Gione</a>
+          <p class="text-xs text-gray-700 mt-2 tracking-wide">Muebles estilo industrial &mdash; Tandil, Buenos Aires</p>
+        </div>
+        <div class="flex items-center gap-5 text-[11px] text-gray-700 uppercase tracking-wider">
+          <span>Fabricación propia</span>
+          <span class="w-px h-3 bg-gray-800"></span>
+          <span>Diseño a medida</span>
+          <span class="w-px h-3 bg-gray-800"></span>
+          <span>Envíos a todo el país</span>
+        </div>
+      </div>
+      <div class="mt-10 pt-10 border-t border-gray-900 text-center text-[11px] text-gray-800 uppercase tracking-wider">
+        &copy; {new Date().getFullYear()} Gione Mobiliario
+      </div>
+    </div>
+  </footer>
+</Layout>
+
+<style is:global>
+  body { background-color: #000; }
+</style>
